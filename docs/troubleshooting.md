@@ -43,6 +43,8 @@ If the row expands but the box says **Unknown** and lists raw meta, the alert ar
 
 The server cannot reach LAPI. Check that `LAPI_URL` includes the port and that the dashboard's network can reach it. A LAPI bound to localhost on the CrowdSec host is not reachable from a container elsewhere.
 
+If CrowdSec runs directly on the Docker host, see [LAPI setup](lapi-setup.md#crowdsec-running-directly-on-the-docker-host).
+
 ## The Live dot keeps flapping
 
 Something between the browser and the server is closing the event stream. The server sends a `ping` event every 20 seconds for exactly this reason, so a proxy dropping it usually means an idle timeout shorter than that, or response buffering that holds the stream back. Turn buffering off for the dashboard and raise the read timeout.
