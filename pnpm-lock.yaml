@@ -302,8 +302,8 @@ importers:
         specifier: ^31.3.0
         version: 31.3.0(@noble/hashes@2.4.0)
       nitro:
-        specifier: npm:nitro-nightly@latest
-        version: nitro-nightly@3.0.1-20261225-134350-42f367a4
+        specifier: ^3.0.26122300
+        version: 3.0.26122300
       oxc-transform-react:
         specifier: ^0.164.0
         version: 0.164.0
@@ -4109,8 +4109,8 @@ packages:
     resolution: {integrity: sha512-NMPBRMJgiQHjbd8phG3Vebdx4kZ1H121rbl5IkMqeOsahptB9BKo/d7oJ3zTXqTgagn2bWlNSXkh0QUGM31RYg==}
     engines: {node: '>=18'}
 
-  nitro-nightly@3.0.1-20261225-134350-42f367a4:
-    resolution: {integrity: sha512-ZIL9fYjiza1zDpcmyLwpvxZtcHDyAssrmIoyYCJvy6CoZpkjiVERE/DLE3a6lGwDZLxf+BAKL541wIFw7j3nhg==}
+  nitro@3.0.26122300:
+    resolution: {integrity: sha512-VSoemesx9g+tH+/HjroMywLaBc8XEBoQf3GKKf4r/ihlxM2OfBnIhVXl9Yj3LpTj2qvgufd3DLDB/OOEJ2oavQ==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -8444,7 +8444,7 @@ snapshots:
     dependencies:
       content-type: 2.1.0
 
-  nitro-nightly@3.0.1-20261225-134350-42f367a4:
+  nitro@3.0.26122300:
     dependencies:
       crossws: 0.4.17(srvx@1.0.11)
       env-runner: 0.3.15
