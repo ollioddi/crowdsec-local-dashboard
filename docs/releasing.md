@@ -42,7 +42,7 @@ Each entry links to its pull request when git-cliff can ask GitHub which PR the 
 
 ## 2. Draft the release
 
-Run the **Draft release** workflow from the Actions tab. Leave the version empty to derive it from the commits (`feat` bumps minor, `fix` bumps patch; breaking changes bump minor while the project is on 0.x). Pass a version explicitly to override, and always pass one when the previous tag was a pre-release such as `v0.3.0-beta`, since the automatic bump would only increment the pre-release number.
+Run the **Draft release** workflow from the Actions tab. Leave the version empty to derive it from the commits (`feat` bumps minor, a breaking change bumps major, everything else bumps patch). Pass a version explicitly to override, and always pass one when the previous tag was a pre-release such as `v0.3.0-beta`, since the automatic bump would only increment the pre-release number.
 
 The workflow opens a small prep PR that pins `docker-compose.yml` to the new tag, and creates a **draft** GitHub release targeting `main`, with the notes template on top and the generated list below a `<!-- generated-notes-below -->` marker. Nothing is tagged yet. Merge the prep PR before publishing so the tagged tree, and the image built from it, ship a compose file that pulls their own version.
 

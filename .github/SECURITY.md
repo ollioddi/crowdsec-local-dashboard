@@ -10,7 +10,7 @@ I maintain this in my spare time, so expect a first reply in days rather than ho
 
 ## Supported versions
 
-The project is in beta and only the latest release gets fixes. There are no backports to earlier tags.
+Only the latest release gets fixes. There are no backports to earlier tags.
 
 ## Scope
 

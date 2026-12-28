@@ -15,8 +15,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: Shown at the bottom of the sidebar, e.g. `v0.5.1-beta`.
-      placeholder: v0.5.1-beta
+      description: Shown at the bottom of the sidebar, e.g. `v1.0.0`.
+      placeholder: v1.0.0
     validations:
       required: true
 

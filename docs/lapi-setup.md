@@ -33,4 +33,17 @@ Note that the dashboard will show up in your CrowdSec bouncers list as `crowdsec
 
 ## Reachability
 
-`LAPI_URL` is the base URL including port, for example `http://192.168.1.100:8080`. The dashboard must be able to reach it from wherever it runs. If LAPI is only bound to localhost on the CrowdSec host, run the dashboard on that host or expose LAPI on the local network first.
+`LAPI_URL` is the base URL including port, for example `http://192.168.1.100:8080`. The dashboard must be able to reach it from wherever it runs. If LAPI is only bound to localhost on the CrowdSec host, run the dashboard on that host without Docker, or make LAPI listen on an address the dashboard can reach.
+
+### CrowdSec running directly on the Docker host
+
+If CrowdSec is installed on the host rather than in a container, `localhost` in `LAPI_URL` points at the dashboard container instead. On Linux, give the container a name for the host in `docker-compose.yml`:
+
+```yaml
+services:
+  dashboard:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+```
+
+Then set `LAPI_URL=http://host.docker.internal:8080` in `.env`. LAPI must also listen on an address the container can reach, not only `127.0.0.1`. Change `listen_uri` under `api.server` in `/etc/crowdsec/config.yaml`, restart CrowdSec, and keep the port closed to networks that do not need it.

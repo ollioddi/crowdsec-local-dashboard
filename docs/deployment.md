@@ -2,9 +2,6 @@
 
 Docker Compose is the recommended approach for homelab use. The container applies any pending schema changes on every startup and then launches the server.
 
-> [!TIP]
-> At some point I want to provide a Helm chart for easier Kubernetes deployment. If you are interested in this, let me know. I might be able to speed up the timeline on that.
-
 ## The container
 
 The image runs as the unprivileged `node` user (uid 1000), keeps its own files read-only, and needs no Linux capabilities. The bundled compose file also mounts the root filesystem read-only and drops every capability.
@@ -38,7 +35,7 @@ The SQLite database lives in a Docker volume (`db`) and survives updates.
 SQLite runs in WAL mode, so `app.db-wal` and `app.db-shm` appear next to `app.db` while the server is up. Keep `/data` on a local disk: WAL does not work on network shares such as NFS or SMB, and the server logs a warning when it has to fall back. To back up a running instance, copy all three files together or use `sqlite3 app.db ".backup backup.db"`.
 
 > [!NOTE]
-> While the project is in beta, use tagged releases rather than the `main` branch to avoid unexpected breaking changes.
+> Use tagged releases rather than the `main` branch or the `latest` image, which follows `main`. Releases follow semantic versioning, so breaking changes only arrive in a new major version.
 
 ## Behind a reverse proxy
 
