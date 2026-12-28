@@ -37,7 +37,7 @@ Note that the dashboard will show up in your CrowdSec bouncers list as `crowdsec
 
 ### CrowdSec running directly on the Docker host
 
-If CrowdSec is installed on the host rather than in a container, `localhost` in `LAPI_URL` points at the dashboard container instead. On Linux, give the container a name for the host in `docker-compose.yml`:
+Inside the container, `localhost` is the container itself, not your machine. If CrowdSec is installed directly on the host, for example as a systemd service, the dashboard needs another way to reach it. On Linux, add a name that points to the host in `docker-compose.yml`:
 
 ```yaml
 services:
@@ -46,4 +46,15 @@ services:
       - "host.docker.internal:host-gateway"
 ```
 
-Then set `LAPI_URL=http://host.docker.internal:8080` in `.env`. LAPI must also listen on an address the container can reach, not only `127.0.0.1`. Change `listen_uri` under `api.server` in `/etc/crowdsec/config.yaml`, restart CrowdSec, and keep the port closed to networks that do not need it.
+Docker replaces `host-gateway` with the host's address on its default bridge, usually `172.17.0.1`. Then set this in `.env`:
+
+```env
+LAPI_URL=http://host.docker.internal:8080
+```
+
+CrowdSec must also listen on that address. If it only listens on `127.0.0.1`, the connection is refused. Check with `sudo ss -tlnp | grep 8080`, then change `listen_uri` under `api.server` in `/etc/crowdsec/config.yaml` and restart CrowdSec:
+
+| `listen_uri` | Reachable from |
+|---|---|
+| `127.0.0.1:8080` | The host only, so not the dashboard container |
+| `0.0.0.0:8080` | Containers and your network. Use a firewall to keep out networks that do not need it |
