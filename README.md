@@ -1,6 +1,7 @@
 # CrowdSec Local Dashboard
-> [!IMPORTANT]
-> This project is in beta. Expect breaking changes and incomplete features.
+
+> [!NOTE]
+> This project is stable and does what I built it for. I keep the dependencies updated and fix bugs, but I have no new features planned. See [Project status](#project-status).
 
 A self-hosted local web dashboard for viewing and managing decisions made by your [CrowdSec](https://crowdsec.net) instance. Built for homelab use - no enterprise account or cloud connectivity required.
 
@@ -75,7 +76,7 @@ This dashboard replaces all of that with a filterable table and a delete button.
 
 - **Host overview** - hosts with decisions recorded by the dashboard, with active ban count and country enrichment
 - **Decision management** - filter by IP, type, origin, or status; remove decisions after confirmation
-- **Alert evidence** - inspect HTTP requests, WAF rule matches, firewall connections and SSH attempts. Unrecognised metadata is shown alongside the parsed evidence.
+- **Alert evidence** - inspect HTTP requests, WAF rule matches, firewall connections, SSH attempts and mail server logins. Unrecognised metadata is shown alongside the parsed evidence.
 - **Real-time updates** - live changes streamed via Server-Sent Events (no polling on the client)
 - **Historical tracking** - decisions are mirrored to a local SQLite database; expired bans stay visible
 - **User management** - local username/password accounts; the first registered user becomes admin
@@ -86,7 +87,7 @@ This dashboard replaces all of that with a filterable table and a delete button.
 
 ## What it is built against
 
-I run CrowdSec behind **Traefik** for HTTP, with the **AppSec** component in front of it, and **OPNsense** for the firewall, so those are the stacks this is actually tested on.
+I run CrowdSec behind **Traefik** for HTTP, with the **AppSec** component in front of it, and **OPNsense** for the firewall, so those are the stacks this is actually tested on. Postfix and Dovecot (including mailcow) are parsed too, with tests built from captured alerts.
 
 Decisions and hosts work with any CrowdSec setup. What is stack-specific is the alert evidence in the expanded row, which is parsed per log type. A stack with no parser still shows the ban, just without the breakdown.
 
@@ -97,7 +98,7 @@ Missing yours? [Open an issue](https://github.com/ollioddi/crowdsec-local-dashbo
 ## Prerequisites
 
 - A running [CrowdSec](https://crowdsec.net) instance with an accessible Local API (LAPI)
-- **Docker + Docker Compose** (recommended) _or_ Node.js 22+ for a manual install
+- **Docker + Docker Compose** (recommended) _or_ Node.js 24 for a manual install
 
 ---
 
@@ -150,7 +151,7 @@ docker compose logs dashboard | grep "setup code"
 | [Deployment](docs/deployment.md) | The container, updating, other platforms |
 | [Using the dashboard](docs/using-the-dashboard.md) | URL state, what Live means, simulated decisions |
 | [Troubleshooting](docs/troubleshooting.md) | Login loops, empty expanded rows, sync banners |
-| [Integrations](docs/integrations.md) | Traefik, OPNsense, and adding your stack |
+| [Integrations](docs/integrations.md) | Traefik, AppSec, OPNsense, SSH, mail servers, and adding your stack |
 
 ---
 
@@ -173,11 +174,13 @@ Setup, the docs site, the screenshot script and the release process live in [doc
 
 ---
 
-## Future Improvements
+## Project status
 
-- **Create decisions** - the ability to submit simple decisions (e.g. "ban this IP for 1 hour") directly from the UI
+The dashboard covers my own needs, so from here on it is mostly maintenance:
 
-- **You tell me!** Create an issue or drop a suggestion if there's something you'd like to see.
+- **Dependencies** are updated regularly, and security fixes get a release.
+- **Bugs** get fixed. [Open an issue](https://github.com/ollioddi/crowdsec-local-dashboard/issues/new/choose) if you find one.
+- **Feature requests** are welcome and I will take a look, but I make no promises.
 
 ## License
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
